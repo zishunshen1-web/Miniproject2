@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Explorer</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <header class="top-title">
+      <h1>Course Explorer</h1>
+    </header>
+
+    <!-- Load bar -->
+    <section class="bar">
+      <h2>Load Courses (JSON)</h2>
+      <div class="load-row">
+        <input id="file-input" type="file" accept=".json" />
+        <span id="file-name" class="file-name">No file loaded</span>
+      </div>
+      <div id="error-box" class="error hidden"></div>
+    </section>
+
+    <!-- Filter + sort bar -->
+    <section class="bar">
+      <h2>Sort and Filter</h2>
+      <div class="filter-grid">
+        <label>
+          Department:
+          <select id="filter-dept">
+            <option value="">All</option>
+          </select>
+        </label>
+
+        <label>
+          Level:
+          <select id="filter-level">
+            <option value="">All</option>
+          </select>
+        </label>
+
+        <label>
+          Credits:
+          <select id="filter-credits">
+            <option value="">All</option>
+          </select>
+        </label>
+
+        <label>
+          Instructor:
+          <select id="filter-instructor">
+            <option value="">All</option>
+          </select>
+        </label>
+
+        <label>
+          Sort By:
+          <select id="sort-by">
+            <option value="none">None</option>
+            <option value="id-asc">ID (A–Z)</option>
+            <option value="id-desc">ID (Z–A)</option>
+            <option value="title-asc">Title (A–Z)</option>
+            <option value="title-desc">Title (Z–A)</option>
+            <option value="semester-asc">Semester (Earliest first)</option>
+            <option value="semester-desc">Semester (Latest first)</option>
+          </select>
+        </label>
+
+        <button id="reset-btn" class="reset-btn">Reset</button>
+      </div>
+    </section>
+
+    <!-- Main content: left list + right details -->
+    <main class="content">
+      <section class="list-panel">
+        <div id="list-meta" class="meta">No data loaded.</div>
+        <ul id="course-list" class="course-list"></ul>
+      </section>
+
+      <section class="details-panel">
+        <div id="course-details" class="details-box">
+          <p>Select a course on the left.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
